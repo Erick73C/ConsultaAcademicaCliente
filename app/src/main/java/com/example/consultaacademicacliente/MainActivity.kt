@@ -49,7 +49,7 @@ fun PantallaMaterias(viewModel: MateriasViewModel) {
             onClick = { viewModel.cargarMaterias() },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Cargar Materias")
+            Text("Cargar Carga Académica")
         }
 
         Spacer(modifier = Modifier.height(20.dp))
@@ -61,7 +61,7 @@ fun PantallaMaterias(viewModel: MateriasViewModel) {
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(bottom = 10.dp)
+                        .padding(bottom = 12.dp)
                 ) {
 
                     Column(
@@ -69,13 +69,18 @@ fun PantallaMaterias(viewModel: MateriasViewModel) {
                     ) {
 
                         Text(
-                            text = materia.nombre,
+                            text = materia.nombreMateria,
                             style = MaterialTheme.typography.titleMedium
                         )
 
-                        Text(
-                            text = "Grupo: ${materia.grupo}"
-                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+
+                        Text("Clave: ${materia.claveMateria}")
+                        Text("Grupo: ${materia.grupo}")
+                        Text("Docente: ${materia.docente}")
+                        Text("Créditos: ${materia.creditos}")
+                        Text("Horario: ${materia.horario}")
+                        Text("Semestre: ${materia.semestre}")
                     }
                 }
             }

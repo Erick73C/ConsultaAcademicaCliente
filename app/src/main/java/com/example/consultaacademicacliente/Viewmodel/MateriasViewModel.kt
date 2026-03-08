@@ -33,13 +33,23 @@ class MateriasViewModel(application: Application) : AndroidViewModel(application
 
             while (it.moveToNext()) {
 
-                val materia = it.getString(it.getColumnIndexOrThrow("nombreMateria"))
+                val clave = it.getString(it.getColumnIndexOrThrow("claveMateria"))
+                val nombre = it.getString(it.getColumnIndexOrThrow("nombreMateria"))
                 val grupo = it.getString(it.getColumnIndexOrThrow("grupo"))
+                val docente = it.getString(it.getColumnIndexOrThrow("docente"))
+                val creditos = it.getInt(it.getColumnIndexOrThrow("creditos"))
+                val horario = it.getString(it.getColumnIndexOrThrow("horario"))
+                val semestre = it.getInt(it.getColumnIndexOrThrow("semestre"))
 
                 materias.add(
                     Materia(
-                        nombre = materia,
-                        grupo = grupo
+                        claveMateria = clave,
+                        nombreMateria = nombre,
+                        grupo = grupo,
+                        docente = docente,
+                        creditos = creditos,
+                        horario = horario,
+                        semestre = semestre
                     )
                 )
             }
